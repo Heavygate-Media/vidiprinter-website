@@ -1,6 +1,6 @@
 # Vidiprinter+ website
 
-The website for the Vidiprinter+ iPhone app, served by GitHub Pages from `docs/index.html`.
+The website for the Vidiprinter+ app for iPhone and iPad, served by GitHub Pages from `docs/index.html`.
 
 Live at https://vidiprinterplus.app (GitHub Pages; the domain is set in `docs/CNAME` and its DNS is at Cloudflare).
 
