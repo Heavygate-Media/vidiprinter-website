@@ -11,7 +11,7 @@
 
   "page": {
     "title": "Vidiprinter+",
-    "description": "Vidiprinter+ for iPhone and iPad: every goal, and every key statistic, the moment it happens. Live vidiprinter, live stats and alerts for your games."
+    "description": "Vidiprinter+ for iPhone, iPad and Mac: every goal, and every key statistic, the moment it happens. Live vidiprinter, live stats and alerts for your games."
   },
 
   "header": {
@@ -89,6 +89,15 @@
       ]
     },
     {
+      "code": "DSK", "label": "MAC", "colour": "green",
+      "title": "On your Mac too",
+      "lines": [
+        "A V+ count of new events in the menu bar, and league table and club widgets on the desktop.",
+        "Run it as a narrow ticker, or widen it into columns: feed and table, or feed, fixtures and table. Open match cards in their own windows and keep them on top.",
+        "Needs macOS 14 or later."
+      ]
+    },
+    {
       "code": "NIL", "label": "NO ADS", "colour": "magenta",
       "title": "Just the football",
       "lines": [
@@ -107,11 +116,11 @@
 
   "download": {
     "comingSoon": "COMING SOON TO THE APP STORE",
-    "note": "For iPhone and iPad. Vidiprinter+ is £1.99 a month or £7.99 a year."
+    "note": "For iPhone, iPad and Mac. One subscription covers all three. Vidiprinter+ is £1.99 a month or £7.99 a year."
   },
 
   "footer": {
-    "text": "VIDIPRINTER+ for iPhone and iPad",
+    "text": "VIDIPRINTER+ for iPhone, iPad and Mac",
     "trader": "Michael McCarthy, trading as Heavygate Media · International House, 22-28 Wood Street, Doncaster, DN1 3LW",
     "privacyLink": "Privacy policy",
     "privacyUrl": "privacy.html",
