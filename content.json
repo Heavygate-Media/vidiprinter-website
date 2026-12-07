@@ -10,9 +10,101 @@
   },
 
   "page": {
-    "title": "Vidiprinter+",
+    "title": "Vidiprinter+: live football scores and stats for iPhone, iPad and Mac",
     "description": "Vidiprinter+ for iPhone, iPad and Mac: every goal, and every key statistic, the moment it happens. Live vidiprinter, live stats and alerts for your games."
   },
+
+  "site": {
+    "_help": "Used for search engines, link previews and AI assistants (robots.txt, sitemap.xml, llms.txt and the structured data). Change with care.",
+    "name": "Vidiprinter+",
+    "url": "https://vidiprinterplus.app",
+    "appId": "6826246696",
+    "image": "images/og-image.jpg",
+    "imageAlt": "Three Vidiprinter+ iPhone screens: the live goal feed with stat lines, results with full-time lines, and a league table with form.",
+    "company": "Heavygate Media Limited",
+    "companyNumber": "17610551",
+    "address": ["International House, 22-28 Wood Street", "Doncaster", "DN1 3LW", "GB"],
+    "email": "support@vidiprinterplus.app",
+    "priceMonthly": "1.99",
+    "priceAnnual": "7.99",
+    "platforms": "iOS, iPadOS, macOS"
+  },
+
+  "pages": [
+    {
+      "_help": "Pages beyond the home page and privacy policy. Each is built to docs/<slug>/index.html. The words of the explainer are in pages/<slug>.html; coverage comes from `coverage` below, and the FAQ from `faq`.",
+      "slug": "what-is-a-vidiprinter",
+      "link": "What is a vidiprinter?",
+      "title": "What is a vidiprinter? | Vidiprinter+",
+      "description": "A vidiprinter is a live, line-by-line feed of football goals and results. Here's where the name comes from, and how the Vidiprinter+ app works on iPhone, iPad and Mac."
+    },
+    {
+      "slug": "coverage",
+      "link": "Competitions",
+      "title": "Competitions covered by Vidiprinter+: Premier League to National League, Scotland, Europe and MLS",
+      "description": "Every competition in Vidiprinter+, by name: the English pyramid from the Premier League to the National League North and South, the WSL, Scotland, the UEFA competitions, Europe's top leagues and MLS."
+    },
+    {
+      "slug": "faq",
+      "link": "FAQ",
+      "title": "Vidiprinter+ FAQ: price, free trial, devices and data",
+      "description": "Answers about Vidiprinter+: what it costs, the one-week free trial, iPhone, iPad and Mac, UK availability, where the data comes from, spoilers and support."
+    }
+  ],
+
+  "coverage": {
+    "_help": "Every competition in the app, from the server's LeagueCatalog (CommentatorProServer, Sources/App/Models/LeagueCatalog.swift). Keep the two in step. Any coverage change also touches the server, the app and Vidiprinter/AppStore/listing.md.",
+    "intro": "See every goal, red card, missed penalty and result, with relevant stats.",
+    "groups": [
+      {"name": "England", "competitions": [
+        "Premier League", "Championship", "League One", "League Two", "National League",
+        "National League North", "National League South",
+        "Women's Super League", "WSL 2",
+        "FA Cup", "League Cup", "EFL Trophy", "Women's FA Cup", "Women's League Cup"
+      ]},
+      {"name": "Scotland", "competitions": [
+        "Scottish Premiership", "Scottish Championship",
+        "Scottish League One", "Scottish League Two",
+        "Scottish Cup", "Scottish League Cup"
+      ]},
+      {"name": "UEFA", "competitions": [
+        "Champions League", "Europa League", "Conference League", "Women's Champions League", "UEFA Super Cup"
+      ]},
+      {"name": "Spain", "competitions": ["La Liga", "Copa del Rey"]},
+      {"name": "Germany", "competitions": ["Bundesliga", "DFB-Pokal"]},
+      {"name": "Italy", "competitions": ["Serie A", "Coppa Italia"]},
+      {"name": "France", "competitions": ["Ligue 1", "Coupe de France"]},
+      {"name": "Netherlands", "competitions": ["Eredivisie"]},
+      {"name": "Portugal", "competitions": ["Liga Portugal"]},
+      {"name": "Belgium", "competitions": ["Belgian Pro League"]},
+      {"name": "United States", "competitions": ["MLS"]}
+    ]
+  },
+
+  "faq": [
+    {"q": "How much does Vidiprinter+ cost?",
+     "a": "The app is a free download. To use it you need a subscription: £1.99 a month or £7.99 a year. One subscription covers your iPhone, iPad and Mac."},
+    {"q": "Is there a free trial?",
+     "a": "Yes. Both plans start with one week free. Cancel at least 24 hours before the week ends and you won't be charged. Apple gives the free week once per Apple Account. Manage or cancel in your Apple Account settings."},
+    {"q": "Where is it available?",
+     "a": "On the App Store in the United Kingdom only, for now."},
+    {"q": "Which devices does it run on?",
+     "a": "iPhone, iPad and Mac. The Mac app needs macOS 14 or later. With iCloud on, your clubs and competitions sync between your own devices."},
+    {"q": "Which competitions are covered?",
+     "a": "{competitions} competitions: England from the Premier League to the National League North and South, the Women's Super League and WSL 2, the domestic cups, Scotland from the Premiership to League Two, the UEFA competitions, Europe's top leagues and MLS. See the full list on the competitions page."},
+    {"q": "Where does the data come from?",
+     "a": "Match data is licensed from Sportmonks. The stat lines under goals and results are written by rules from that data, not by generative AI."},
+    {"q": "Are there ads?",
+     "a": "No. No banners, no pop-ups, no betting promos, and no tracking across other apps or websites."},
+    {"q": "Can I avoid spoilers?",
+     "a": "Yes. Hide a club's matches from the feed, alerts, Live Activities and widgets, so a game you're watching on delay isn't spoiled."},
+    {"q": "What alerts can I get?",
+     "a": "Line-ups, kick-off, goals, red cards, missed penalties, half time and full time, for the clubs and competitions you choose. You can also follow a match on your Lock Screen with a Live Activity, and keep a league table on your Home Screen with a widget."},
+    {"q": "Do I need an account?",
+     "a": "No. There are no accounts. Apple handles the payment, and we never see your name or payment details."},
+    {"q": "How do I get help?",
+     "a": "Email support@vidiprinterplus.app."}
+  ],
 
   "header": {
     "name": "VIDIPRINTER+",

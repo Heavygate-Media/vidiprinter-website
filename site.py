@@ -20,9 +20,10 @@ top    writes the shortlist rows you name to highlights.json, top of the page
        first, adds a strong second line where its type isn't already on the
        page, then builds. With no numbers it shows the shortlist and asks.
 build  makes docs/index.html from template.html, content.json (every word on
-       the page) and highlights.json (the feed's rows), and docs/privacy.html
-       from privacy-template.html and privacy.html (the policy's text). Run it after editing
-       either file by hand, then publish.
+       the page) and highlights.json (the feed's rows); docs/privacy.html and
+       the pages in content.json from page-template.html, privacy.html and
+       pages/; and robots.txt, sitemap.xml and llms.txt. Run it after editing
+       any of them by hand, then publish.
 
 publish builds, commits the page and its sources, and pushes; GitHub Pages
        serves the new page a minute or two later.
@@ -48,8 +49,17 @@ STYLE = os.path.join(HERE, "style.css")
 # the Apple logo on its own.
 BADGE = os.path.join(HERE, "app-store-badge.svg")
 PRIVACY = os.path.join(HERE, "privacy.html")
-PRIVACY_TEMPLATE = os.path.join(HERE, "privacy-template.html")
+PAGE_TEMPLATE = os.path.join(HERE, "page-template.html")   # the privacy policy and the pages in content.json
+PAGES = os.path.join(HERE, "pages")                         # the explainer's text
+IMAGES = os.path.join(HERE, "images")                       # the link-preview image
 PRIVACY_OUT = os.path.join(DOCS, "privacy.html")
+FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' "
+           "height='64' rx='12' fill='%23000'/%3E%3Ctext x='32' y='44' font-family='Menlo,monospace' font-weight='700' "
+           "font-size='30' text-anchor='middle' fill='%23ffeb33'%3EV+%3C/text%3E%3C/svg%3E")
+# Crawlers named in robots.txt, all allowed: search engines and AI assistants.
+CRAWLERS = ("Googlebot", "Bingbot", "Applebot", "Applebot-Extended", "Google-Extended", "GPTBot", "OAI-SearchBot",
+            "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User",
+            "CCBot", "DuckAssistBot", "Meta-ExternalAgent", "Amazonbot")
 
 COLOURS = {"yellow", "cyan", "green", "red", "magenta", "grey"}
 
@@ -504,26 +514,239 @@ def build():
             v = v[part]
         return v
 
-    # On the privacy page the button leads to the home page's button.
-    computed["get_link_home"] = get_link.replace('href="#get"', 'href="./#get"')
-    computed["policy"] = open(PRIVACY).read()
-
-    def fill(template):
+    def fill(template, extra):
+        values = {**computed, **extra}
         page = open(template).read()
-        page = re.sub(r"\{\{\{([\w.]+)\}\}\}", lambda m: computed[m.group(1)] if m.group(1) in computed
+        page = re.sub(r"\{\{\{([\w.]+)\}\}\}", lambda m: values[m.group(1)] if m.group(1) in values
                       else rich(lookup(m.group(1))), page)
         return re.sub(r"\{\{([\w.]+)\}\}", lambda m: esc(plain[m.group(1)]) if m.group(1) in plain
                       else esc(lookup(m.group(1))), page)
 
+    site = c["site"]
+    base = site["url"].rstrip("/")
+    n_comps = sum(len(g["competitions"]) for g in c["coverage"]["groups"])
+    # Every page: its file in docs/, its address, its title and description,
+    # and the way back to the site's root from it.
+    pages = [{"key": "home", "out": OUT, "path": "/", "root": "", "title": c["page"]["title"],
+              "description": c["page"]["description"]},
+             {"key": "privacy", "out": PRIVACY_OUT, "path": "/privacy.html", "root": "",
+              "title": f"{site['name']} Privacy Policy", "link": c["footer"]["privacyLink"],
+              "description": f"How the {site['name']} app for iPhone, iPad and Mac handles personal data."}]
+    for p in c["pages"]:
+        pages.append({"key": p["slug"], "out": os.path.join(DOCS, p["slug"], "index.html"),
+                      "path": f"/{p['slug']}/", "root": "../", "title": p["title"],
+                      "description": p["description"], "link": p["link"]})
+
+    def footer_links(here):
+        """The other pages, for the footer: the new pages first, then privacy."""
+        order = [p for p in pages if p["key"] not in ("home", "privacy")] + [pages[1]]
+        return "\n".join(f'    <a href="{here["root"]}{p["path"].lstrip("/")}">{esc(p["link"])}</a>'
+                         for p in order if p is not here)
+
+    def page_body(p):
+        if p["key"] == "privacy":
+            return open(PRIVACY).read()
+        if p["key"] == "coverage":
+            return coverage_html(c, n_comps)
+        if p["key"] == "faq":
+            return faq_html(c, n_comps)
+        return open(os.path.join(PAGES, p["key"] + ".html")).read().replace("{competitions}", str(n_comps))
+
     os.makedirs(DOCS, exist_ok=True)
-    for template, out in ((TEMPLATE, OUT), (PRIVACY_TEMPLATE, PRIVACY_OUT)):
-        with open(out, "w") as f:
-            f.write(fill(template))
+    for p in pages:
+        os.makedirs(os.path.dirname(p["out"]), exist_ok=True)
+        extra = {"head": head_html(c, p, base, structured_data(c, p, base, n_comps)),
+                 "root": p["root"],
+                 "footer_links": footer_links(p),
+                 # Away from the home page, the button leads to the home page's button.
+                 "get_link_home": get_link.replace('href="#get"', f'href="{p["root"] or "./"}#get"')}
+        if p["key"] != "home":
+            extra["body"] = page_body(p)
+        with open(p["out"], "w") as f:
+            f.write(fill(TEMPLATE if p["key"] == "home" else PAGE_TEMPLATE, extra))
+
     shutil.copyfile(BADGE, os.path.join(DOCS, "app-store-badge.svg"))
+    shutil.copytree(IMAGES, os.path.join(DOCS, "images"), dirs_exist_ok=True)
     with open(STYLE) as src, open(os.path.join(DOCS, "style.css"), "w") as f:
         f.write(src.read())
+    with open(os.path.join(DOCS, "robots.txt"), "w") as f:
+        f.write(robots_txt(base))
+    with open(os.path.join(DOCS, "sitemap.xml"), "w") as f:
+        f.write(sitemap_xml(base, pages))
+    with open(os.path.join(DOCS, "llms.txt"), "w") as f:
+        f.write(llms_txt(c, base, pages, n_comps))
     print(f"Built {os.path.relpath(OUT, ROOT)}: {len(feed)} feed rows, {len(feats)} features, "
           + ("App Store link set." if url else "no App Store link yet (shows coming soon)."))
+    print(f"Built {len(pages) - 1} more pages, robots.txt, sitemap.xml and llms.txt.")
+
+
+# MARK: search engines and AI assistants
+
+def head_html(c, p, base, data):
+    """The <head> of a page: title, description, canonical address, link
+    previews (Open Graph and X), Apple's Smart App Banner and structured data."""
+    site = c["site"]
+    image = f"{base}/{site['image']}"
+    canonical = base + p["path"]
+    tags = [
+        '<meta charset="utf-8">',
+        '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
+        f"<title>{esc(p['title'])}</title>",
+        f'<meta name="description" content="{esc(p["description"])}">',
+        '<meta name="theme-color" content="#000000">',
+        f'<link rel="canonical" href="{esc(canonical)}">',
+        f'<meta name="apple-itunes-app" content="app-id={esc(site["appId"])}">',
+        f'<meta property="og:type" content="website">',
+        f'<meta property="og:site_name" content="{esc(site["name"])}">',
+        f'<meta property="og:locale" content="en_GB">',
+        f'<meta property="og:url" content="{esc(canonical)}">',
+        f'<meta property="og:title" content="{esc(p["title"])}">',
+        f'<meta property="og:description" content="{esc(p["description"])}">',
+        f'<meta property="og:image" content="{esc(image)}">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+        f'<meta property="og:image:alt" content="{esc(site["imageAlt"])}">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        f'<link rel="icon" href="{FAVICON}">',
+        f'<link rel="sitemap" type="application/xml" href="{base}/sitemap.xml">',
+    ]
+    if data:
+        # "</" can't appear inside a <script>; JSON allows "<\/" for it.
+        tags.append('<script type="application/ld+json">\n'
+                    + json.dumps(data, ensure_ascii=False, indent=1).replace("</", "<\\/") + "\n</script>")
+    return "\n".join(tags)
+
+
+def structured_data(c, p, base, n_comps):
+    """schema.org JSON-LD: the app and its maker on the home page, the
+    questions on the FAQ, and on every page, what the page is about."""
+    site = c["site"]
+    org_id, app_id, web_id = f"{base}/#organization", f"{base}/#app", f"{base}/#website"
+    page = {"@type": "FAQPage" if p["key"] == "faq" else "WebPage", "@id": base + p["path"],
+            "url": base + p["path"], "name": p["title"], "description": p["description"],
+            "inLanguage": "en-GB", "isPartOf": {"@id": web_id}, "about": {"@id": app_id}}
+    if p["key"] == "faq":
+        page["mainEntity"] = [{"@type": "Question", "name": q["q"],
+                               "acceptedAnswer": {"@type": "Answer", "text": q["a"].replace("{competitions}", str(n_comps))}}
+                              for q in c["faq"]]
+    graph = [page]
+    if p["key"] == "home":
+        street, town, postcode, country = site["address"]
+        sub = lambda name, price, period: {
+            "@type": "Offer", "name": name, "price": price, "priceCurrency": "GBP", "eligibleRegion": "GB",
+            "priceSpecification": {"@type": "UnitPriceSpecification", "price": price, "priceCurrency": "GBP",
+                                   "billingDuration": period},
+            "description": "Starts with a one-week free trial."}
+        graph += [
+            {"@type": "Organization", "@id": org_id, "name": site["company"], "url": base + "/",
+             "email": site["email"], "identifier": site["companyNumber"],
+             "address": {"@type": "PostalAddress", "streetAddress": street, "addressLocality": town,
+                         "postalCode": postcode, "addressCountry": country}},
+            {"@type": "WebSite", "@id": web_id, "url": base + "/", "name": site["name"], "inLanguage": "en-GB",
+             "publisher": {"@id": org_id}},
+            {"@type": "MobileApplication", "@id": app_id, "name": site["name"], "url": base + "/",
+             "description": c["page"]["description"],
+             "applicationCategory": "SportsApplication", "operatingSystem": site["platforms"],
+             "image": f"{base}/{site['image']}", "inLanguage": "en-GB",
+             "countriesSupported": "GB", "installUrl": c["appStoreUrl"], "sameAs": [c["appStoreUrl"]],
+             "publisher": {"@id": org_id}, "author": {"@id": org_id},
+             "offers": [
+                 {"@type": "Offer", "name": "Free download", "price": "0", "priceCurrency": "GBP",
+                  "eligibleRegion": "GB", "url": c["appStoreUrl"],
+                  "description": f"Free download. A subscription, with a one-week free trial, then "
+                                 f"£{site['priceMonthly']} a month or £{site['priceAnnual']} a year."},
+                 sub(f"{site['name']} Monthly", site["priceMonthly"], "P1M"),
+                 sub(f"{site['name']} Annual", site["priceAnnual"], "P1Y")]},
+        ]
+    else:
+        graph.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": site["name"], "item": base + "/"},
+            {"@type": "ListItem", "position": 2, "name": p.get("link", p["title"]), "item": base + p["path"]}]})
+    return {"@context": "https://schema.org", "@graph": graph}
+
+
+def linked(text, c):
+    """Escaped, with the support address and the competitions page linked."""
+    s = esc(text)
+    email = c["site"]["email"]
+    s = s.replace(email, f'<a href="mailto:{email}">{email}</a>')
+    return s.replace("the competitions page", '<a href="../coverage/">the competitions page</a>')
+
+
+def coverage_html(c, n_comps):
+    cov = c["coverage"]
+    countries = sum(1 for g in cov["groups"] if g["name"] != "UEFA")
+    out = ['<p class="eyebrow">Vidiprinter+</p>',
+           "<h1>Competitions</h1>",
+           f'<p class="lede"><strong>{n_comps}</strong> competitions in <strong>{countries}</strong> countries, '
+           f"plus the UEFA club competitions. {esc(cov['intro'])}</p>"]
+    for g in cov["groups"]:
+        out.append(f'<section class="comps"><h2 class="section-title">'
+                   f'{esc(g["name"])}</h2><ul>')
+        out += [f"<li>{esc(x)}</li>" for x in g["competitions"]]
+        out.append("</ul></section>")
+    out.append('<p class="policy-note">Questions about price, the free trial or devices? See the '
+               '<a href="../faq/">FAQ</a>.</p>')
+    return "\n".join(out)
+
+
+def faq_html(c, n_comps):
+    out = ['<p class="eyebrow">Vidiprinter+</p>', "<h1>FAQ</h1>", '<div class="faq">']
+    for q in c["faq"]:
+        out.append(f'<section><h2 class="section-title">{esc(q["q"])}</h2>'
+                   f'<p>{linked(q["a"].replace("{competitions}", str(n_comps)), c)}</p></section>')
+    out.append("</div>")
+    return "\n".join(out)
+
+
+def robots_txt(base):
+    """Everything is open to every crawler, search engines and AI assistants
+    alike. The named groups say so explicitly, for crawlers that look only
+    for their own name."""
+    groups = ["User-agent: *\nAllow: /"] + [f"User-agent: {name}\nAllow: /" for name in CRAWLERS]
+    return "\n\n".join(groups) + f"\n\nSitemap: {base}/sitemap.xml\n"
+
+
+def sitemap_xml(base, pages):
+    urls = "".join(f"  <url><loc>{esc(base + p['path'])}</loc></url>\n" for p in pages)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n")
+
+
+def llms_txt(c, base, pages, n_comps):
+    """A plain summary for AI assistants (llmstxt.org)."""
+    site = c["site"]
+    comps = "\n".join(f"- {g['name']}: {', '.join(g['competitions'])}" for g in c["coverage"]["groups"])
+    links = "\n".join(f"- [{p.get('link', 'Home')}]({base}{p['path']}): {p['description']}" for p in pages)
+    return f"""# {site['name']}
+
+> {site['name']} is a live football scores app for iPhone, iPad and Mac, on the UK App Store. It's a vidiprinter: every goal, red card, missed penalty and result, typed out the moment it happens, with a stat line on what it means (debuts, hat-tricks, scoring runs, droughts ended, milestones, comebacks, table moves).
+
+## Key facts
+
+- Platforms: iPhone, iPad and Mac (macOS 14 or later). One subscription covers all three.
+- Price: free download, then a subscription of £{site['priceMonthly']} a month or £{site['priceAnnual']} a year. Both plans start with a one-week free trial.
+- Availability: United Kingdom App Store only.
+- Coverage: {n_comps} competitions: England from the Premier League to the National League North and South, the Women's Super League and WSL 2, the English and Scottish cups, Scotland from the Premiership to League Two, the UEFA club competitions, Europe's top leagues and MLS.
+- Features: live goal feed with stat lines; full-time lines; alerts for line-ups, kick-off, goals, red cards, missed penalties, half time and full time; Live Activities; Home Screen widgets; league tables sortable by form, home and away, goals and xG; club pages; hide a club's matches to avoid spoilers; share any stat line as an image; Mac menu bar count and desktop widgets.
+- No ads, no betting promotions, no accounts, no tracking.
+- Data: match data licensed from Sportmonks. Stat lines are written by rules from that data, not by generative AI.
+- Made by {site['company']}, registered in England and Wales (company number {site['companyNumber']}).
+- Support: {site['email']}
+
+## Competitions
+
+{comps}
+
+## Pages
+
+{links}
+
+## Links
+
+- [{site['name']} on the App Store]({c['appStoreUrl']})
+- [Privacy policy]({base}/privacy.html)
+"""
 
 
 # MARK: publishing
@@ -533,8 +756,8 @@ def publish():
     serves the new page within a minute or two."""
     build()
     git = lambda *a: subprocess.run(["git", "-C", HERE, *a], check=True)
-    git("add", "content.json", "highlights.json", "template.html", "privacy-template.html", "privacy.html",
-        "style.css", "app-store-badge.svg", "docs")
+    git("add", "content.json", "highlights.json", "template.html", "page-template.html", "privacy.html",
+        "pages", "images", "style.css", "app-store-badge.svg", "docs")
     if subprocess.run(["git", "-C", HERE, "diff", "--cached", "--quiet"]).returncode == 0:
         print("Nothing has changed since the last publish.")
         return

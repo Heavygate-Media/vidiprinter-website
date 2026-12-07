@@ -13,8 +13,10 @@ Run the commands below from this folder (`cd ~/Developer/VidiprinterWebsite`).
 | `shortlist.json` | The weekend's top 10, written by `pick`. Not published |
 | `template.html` | The home page's layout |
 | `privacy.html` | The privacy policy's text, as HTML |
-| `style.css`, `privacy-template.html` | The shared styling, and the privacy page's layout |
-| `docs/` | The built site: `index.html`, `privacy.html` and `style.css`. Don't edit these: the next build replaces them |
+| `style.css`, `page-template.html` | The shared styling, and the layout of every page but the home page |
+| `pages/` | The words of the "What is a vidiprinter?" page. The competitions and FAQ pages come from `coverage` and `faq` in `content.json` |
+| `images/og-image.jpg` | The picture in link previews (1200 × 630), made from three framed App Store screenshots |
+| `docs/` | The built site: the pages, `style.css`, `robots.txt`, `sitemap.xml` and `llms.txt`. Don't edit these: the next build replaces them |
 | `site.py` | Lists the weekend's top 10, writes your six, builds the page and publishes it |
 
 ## Each weekend (Sunday evening or Monday)
@@ -66,3 +68,15 @@ Check `docs/index.html` in a browser, then run `publish`.
 ## The privacy policy
 
 It's at https://vidiprinterplus.app/privacy.html. Edit `privacy.html`, update the date at the top, then run `build` and `publish`. The app and App Store Connect link to this address.
+
+## Search engines and AI assistants
+
+`build` gives every page its own title, description, canonical address, link-preview tags, Apple's Smart App Banner and schema.org structured data (the app, the company and, on the FAQ, every question). It also writes:
+
+- `docs/robots.txt`: every crawler allowed, AI assistants included, with the sitemap's address.
+- `docs/sitemap.xml`: every page.
+- `docs/llms.txt`: a plain summary of the app for AI assistants.
+
+The facts they use (prices, the App Store id, the company) are under `site` in `content.json`. The pages are listed under `pages`; each is built to `docs/<slug>/index.html` and linked from every footer.
+
+**Coverage changes** go in `coverage` in `content.json`, in step with the server's `LeagueCatalog.swift`, the app and `Vidiprinter/AppStore/listing.md`.
