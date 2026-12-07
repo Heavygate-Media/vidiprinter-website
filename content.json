@@ -36,7 +36,7 @@
       "slug": "what-is-a-vidiprinter",
       "link": "What is a vidiprinter?",
       "title": "What is a vidiprinter? | Vidiprinter+",
-      "description": "A vidiprinter is a live, line-by-line feed of football goals and results. Here's where the name comes from, and how the Vidiprinter+ app does it on iPhone, iPad and Mac."
+      "description": "A vidiprinter is a live, line-by-line feed of football goals and results. Here's where the name comes from, and how the Vidiprinter+ app works on iPhone, iPad and Mac."
     },
     {
       "slug": "coverage",
@@ -54,7 +54,7 @@
 
   "coverage": {
     "_help": "Every competition in the app, from the server's LeagueCatalog (CommentatorProServer, Sources/App/Models/LeagueCatalog.swift). Keep the two in step. Any coverage change also touches the server, the app and Vidiprinter/AppStore/listing.md.",
-    "intro": "Every goal, red card, missed penalty and result, with stat lines, from these competitions. Play-offs are included where a league has them.",
+    "intro": "See every goal, red card, missed penalty and result, with relevant stats.",
     "groups": [
       {"name": "England", "competitions": [
         "Premier League", "Championship", "League One", "League Two", "National League",
@@ -83,7 +83,7 @@
 
   "faq": [
     {"q": "How much does Vidiprinter+ cost?",
-     "a": "It's a free download. To use it you need a subscription: £1.99 a month or £7.99 a year. One subscription covers your iPhone, iPad and Mac."},
+     "a": "The app is a free download. To use it you need a subscription: £1.99 a month or £7.99 a year. One subscription covers your iPhone, iPad and Mac."},
     {"q": "Is there a free trial?",
      "a": "Yes. Both plans start with one week free. Cancel at least 24 hours before the week ends and you won't be charged. Apple gives the free week once per Apple Account. Manage or cancel in your Apple Account settings."},
     {"q": "Where is it available?",

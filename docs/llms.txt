@@ -32,7 +32,7 @@
 
 - [Home](https://vidiprinterplus.app/): Vidiprinter+ for iPhone, iPad and Mac: every goal, and every key statistic, the moment it happens. Live vidiprinter, live stats and alerts for your games.
 - [Privacy policy](https://vidiprinterplus.app/privacy.html): How the Vidiprinter+ app for iPhone, iPad and Mac handles personal data.
-- [What is a vidiprinter?](https://vidiprinterplus.app/what-is-a-vidiprinter/): A vidiprinter is a live, line-by-line feed of football goals and results. Here's where the name comes from, and how the Vidiprinter+ app does it on iPhone, iPad and Mac.
+- [What is a vidiprinter?](https://vidiprinterplus.app/what-is-a-vidiprinter/): A vidiprinter is a live, line-by-line feed of football goals and results. Here's where the name comes from, and how the Vidiprinter+ app works on iPhone, iPad and Mac.
 - [Competitions](https://vidiprinterplus.app/coverage/): Every competition in Vidiprinter+, by name: the English pyramid from the Premier League to the National League North and South, the WSL, Scotland, the UEFA competitions, Europe's top leagues and MLS.
 - [FAQ](https://vidiprinterplus.app/faq/): Answers about Vidiprinter+: what it costs, the one-week free trial, iPhone, iPad and Mac, UK availability, where the data comes from, spoilers and support.
 
