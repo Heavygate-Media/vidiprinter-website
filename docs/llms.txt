@@ -1,0 +1,42 @@
+# Vidiprinter+
+
+> Vidiprinter+ is a live football scores app for iPhone, iPad and Mac, on the UK App Store. It's a vidiprinter: every goal, red card, missed penalty and result, typed out the moment it happens, with a stat line on what it means (debuts, hat-tricks, scoring runs, droughts ended, milestones, comebacks, table moves).
+
+## Key facts
+
+- Platforms: iPhone, iPad and Mac (macOS 14 or later). One subscription covers all three.
+- Price: free download, then a subscription of £1.99 a month or £7.99 a year. Both plans start with a one-week free trial.
+- Availability: United Kingdom App Store only.
+- Coverage: 37 competitions: England from the Premier League to the National League North and South, the Women's Super League and WSL 2, the English and Scottish cups, Scotland from the Premiership to League Two, the UEFA club competitions, Europe's top leagues and MLS.
+- Features: live goal feed with stat lines; full-time lines; alerts for line-ups, kick-off, goals, red cards, missed penalties, half time and full time; Live Activities; Home Screen widgets; league tables sortable by form, home and away, goals and xG; club pages; hide a club's matches to avoid spoilers; share any stat line as an image; Mac menu bar count and desktop widgets.
+- No ads, no betting promotions, no accounts, no tracking.
+- Data: match data licensed from Sportmonks. Stat lines are written by rules from that data, not by generative AI.
+- Made by Heavygate Media Limited, registered in England and Wales (company number 17610551).
+- Support: support@vidiprinterplus.app
+
+## Competitions
+
+- England: Premier League, Championship, League One, League Two, National League, National League North, National League South, Women's Super League, WSL 2, FA Cup, League Cup, EFL Trophy, Women's FA Cup, Women's League Cup
+- Scotland: Scottish Premiership (and play-offs), Scottish Championship (and play-offs), Scottish League One (and play-offs), Scottish League Two, Scottish Cup, Scottish League Cup
+- UEFA: Champions League, Europa League, Conference League, Women's Champions League, UEFA Super Cup
+- Spain: La Liga, Copa del Rey
+- Germany: Bundesliga (and play-offs), DFB-Pokal
+- Italy: Serie A, Coppa Italia
+- France: Ligue 1 (and play-offs), Coupe de France
+- Netherlands: Eredivisie (and play-offs)
+- Portugal: Liga Portugal
+- Belgium: Belgian Pro League
+- United States: MLS
+
+## Pages
+
+- [Home](https://vidiprinterplus.app/): Vidiprinter+ for iPhone, iPad and Mac: every goal, and every key statistic, the moment it happens. Live vidiprinter, live stats and alerts for your games.
+- [Privacy policy](https://vidiprinterplus.app/privacy.html): How the Vidiprinter+ app for iPhone, iPad and Mac handles personal data.
+- [What is a vidiprinter?](https://vidiprinterplus.app/what-is-a-vidiprinter/): A vidiprinter is a live, line-by-line feed of football goals and results. Here's where the name comes from, and how the Vidiprinter+ app does it on iPhone, iPad and Mac.
+- [Competitions](https://vidiprinterplus.app/coverage/): Every competition in Vidiprinter+, by name: the English pyramid from the Premier League to the National League North and South, the WSL, Scotland, the UEFA competitions, Europe's top leagues and MLS.
+- [FAQ](https://vidiprinterplus.app/faq/): Answers about Vidiprinter+: what it costs, the one-week free trial, iPhone, iPad and Mac, UK availability, where the data comes from, spoilers and support.
+
+## Links
+
+- [Vidiprinter+ on the App Store](https://apps.apple.com/gb/app/vidiprinter/id6826246696)
+- [Privacy policy](https://vidiprinterplus.app/privacy.html)

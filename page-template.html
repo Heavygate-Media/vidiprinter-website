@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!-- Built by site.py from page-template.html, content.json and the page's own text (privacy.html, pages/). Edit those, not this file. -->
+<html lang="en-GB">
+<head>
+{{{head}}}
+<link rel="stylesheet" href="{{{root}}}style.css?v={{{style_version}}}">
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="name" href="{{{root}}}">{{header.name}}</a>
+    {{{get_link_home}}}
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="policy">
+{{{body}}}
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>{{footer.text}}</span>
+    <a href="{{{root}}}">Home</a>
+{{{footer_links}}}
+    <a href="{{footer.supportUrl}}">{{footer.supportLink}}</a>
+    <span class="trader">{{footer.trader}}</span>
+  </div>
+</footer>
+</body>
+</html>

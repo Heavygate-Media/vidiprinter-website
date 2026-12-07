@@ -212,3 +212,14 @@ a.name { text-decoration: none; }
 .policy td { color: #d6d6d6; }
 .policy td:first-child { color: var(--text); min-width: 9em; }
 .policy .policy-note { color: var(--quiet); font-size: .85em; border-top: 1px solid var(--sep); padding-top: 18px; margin-top: 40px; }
+
+/* The explainer, competitions and FAQ pages, on the privacy policy's look */
+.policy .lede { color: var(--text); font-size: 1.05em; margin: 12px 0 32px; }
+.policy .lede strong { color: var(--yellow); }
+.policy .comps { margin-bottom: 26px; }
+.policy .comps .section-title { margin-bottom: 8px; }
+.policy .comps .count { color: var(--quiet); font-size: .75em; font-weight: 400; }
+.policy .comps ul { list-style: none; padding: 0; columns: 2 16em; column-gap: 2em; }
+.policy .comps li { break-inside: avoid; padding: 5px 0; margin: 0; border-bottom: 1px solid var(--sep); }
+.policy .faq { margin-top: 28px; }
+.policy .faq section { margin-bottom: 26px; }
