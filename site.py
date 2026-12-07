@@ -682,7 +682,7 @@ def coverage_html(c, n_comps):
            f"plus the UEFA club competitions. {esc(cov['intro'])}</p>"]
     for g in cov["groups"]:
         out.append(f'<section class="comps"><h2 class="section-title">'
-                   f'{esc(g["name"])} <span class="count">{len(g["competitions"])}</span></h2><ul>')
+                   f'{esc(g["name"])}</h2><ul>')
         out += [f"<li>{esc(x)}</li>" for x in g["competitions"]]
         out.append("</ul></section>")
     out.append('<p class="policy-note">Questions about price, the free trial or devices? See the '

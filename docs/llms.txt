@@ -17,13 +17,13 @@
 ## Competitions
 
 - England: Premier League, Championship, League One, League Two, National League, National League North, National League South, Women's Super League, WSL 2, FA Cup, League Cup, EFL Trophy, Women's FA Cup, Women's League Cup
-- Scotland: Scottish Premiership (and play-offs), Scottish Championship (and play-offs), Scottish League One (and play-offs), Scottish League Two, Scottish Cup, Scottish League Cup
+- Scotland: Scottish Premiership, Scottish Championship, Scottish League One, Scottish League Two, Scottish Cup, Scottish League Cup
 - UEFA: Champions League, Europa League, Conference League, Women's Champions League, UEFA Super Cup
 - Spain: La Liga, Copa del Rey
-- Germany: Bundesliga (and play-offs), DFB-Pokal
+- Germany: Bundesliga, DFB-Pokal
 - Italy: Serie A, Coppa Italia
-- France: Ligue 1 (and play-offs), Coupe de France
-- Netherlands: Eredivisie (and play-offs)
+- France: Ligue 1, Coupe de France
+- Netherlands: Eredivisie
 - Portugal: Liga Portugal
 - Belgium: Belgian Pro League
 - United States: MLS

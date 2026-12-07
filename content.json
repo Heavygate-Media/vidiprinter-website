@@ -10,7 +10,7 @@
   },
 
   "page": {
-    "title": "Vidiprinter+: live football scores, goals and stats for iPhone, iPad and Mac",
+    "title": "Vidiprinter+: live football scores and stats for iPhone, iPad and Mac",
     "description": "Vidiprinter+ for iPhone, iPad and Mac: every goal, and every key statistic, the moment it happens. Live vidiprinter, live stats and alerts for your games."
   },
 
@@ -63,18 +63,18 @@
         "FA Cup", "League Cup", "EFL Trophy", "Women's FA Cup", "Women's League Cup"
       ]},
       {"name": "Scotland", "competitions": [
-        "Scottish Premiership (and play-offs)", "Scottish Championship (and play-offs)",
-        "Scottish League One (and play-offs)", "Scottish League Two",
+        "Scottish Premiership", "Scottish Championship",
+        "Scottish League One", "Scottish League Two",
         "Scottish Cup", "Scottish League Cup"
       ]},
       {"name": "UEFA", "competitions": [
         "Champions League", "Europa League", "Conference League", "Women's Champions League", "UEFA Super Cup"
       ]},
       {"name": "Spain", "competitions": ["La Liga", "Copa del Rey"]},
-      {"name": "Germany", "competitions": ["Bundesliga (and play-offs)", "DFB-Pokal"]},
+      {"name": "Germany", "competitions": ["Bundesliga", "DFB-Pokal"]},
       {"name": "Italy", "competitions": ["Serie A", "Coppa Italia"]},
-      {"name": "France", "competitions": ["Ligue 1 (and play-offs)", "Coupe de France"]},
-      {"name": "Netherlands", "competitions": ["Eredivisie (and play-offs)"]},
+      {"name": "France", "competitions": ["Ligue 1", "Coupe de France"]},
+      {"name": "Netherlands", "competitions": ["Eredivisie"]},
       {"name": "Portugal", "competitions": ["Liga Portugal"]},
       {"name": "Belgium", "competitions": ["Belgian Pro League"]},
       {"name": "United States", "competitions": ["MLS"]}
