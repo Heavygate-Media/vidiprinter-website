@@ -724,11 +724,11 @@ def llms_txt(c, base, pages, n_comps):
 
 ## Key facts
 
-- Platforms: iPhone, iPad and Mac (macOS 14 or later). One subscription covers all three.
+- Platforms: iPhone (with layouts made for iPhone Duo), iPad and Mac (macOS 14 or later). One subscription covers all three.
 - Price: free download, then a subscription of £{site['priceMonthly']} a month or £{site['priceAnnual']} a year. Both plans start with a one-week free trial.
 - Availability: United Kingdom App Store only.
 - Coverage: {n_comps} competitions: England from the Premier League to the National League North and South, the Women's Super League and WSL 2, the English and Scottish cups, Scotland from the Premiership to League Two, the UEFA club competitions, Europe's top leagues and MLS.
-- Features: live goal feed with stat lines; full-time lines; alerts for line-ups, kick-off, goals, red cards, missed penalties, half time and full time; Live Activities; Home Screen widgets; league tables sortable by form, home and away, goals and xG; club pages; hide a club's matches to avoid spoilers; share any stat line as an image; Mac menu bar count and desktop widgets.
+- Features: live goal feed with stat lines; full-time lines; alerts for line-ups, kick-off, goals, red cards, missed penalties, half time and full time; Live Activities; Home Screen widgets; league tables sortable by form, home and away, goals and xG; club pages; hide a club's matches to avoid spoilers; share any stat line as an image; on iPhone Duo, every tab spread across both pages opened out, and the feed above the fold stood up; Mac menu bar count and desktop widgets.
 - No ads, no betting promotions, no accounts, no tracking.
 - Data: match data licensed from Sportmonks. Stat lines are written by rules from that data, not by generative AI.
 - Made by {site['company']}, registered in England and Wales (company number {site['companyNumber']}).
