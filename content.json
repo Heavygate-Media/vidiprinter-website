@@ -95,7 +95,7 @@
     {"q": "Where is it available?",
      "a": "On the App Store in the United Kingdom only, for now."},
     {"q": "Which devices does it run on?",
-     "a": "iPhone, iPad and Mac. The Mac app needs macOS 14 or later. With iCloud on, your clubs and competitions sync between your own devices."},
+     "a": "iPhone, iPad and Mac, with layouts made for iPhone Duo. The Mac app needs macOS 14 or later. With iCloud on, your clubs and competitions sync between your own devices."},
     {"q": "Which competitions are covered?",
      "a": "{competitions} competitions: England from the Premier League to the National League North and South, the Women's Super League and WSL 2, the domestic cups, Scotland from the Premiership to League Two, the UEFA competitions, Europe's top leagues and MLS. See the full list on the competitions page."},
     {"q": "Where does the data come from?",
@@ -184,6 +184,14 @@
       "title": "Settle the debate",
       "lines": [
         "Every stat line can become an image ready for social media."
+      ]
+    },
+    {
+      "code": "FOLD", "label": "DUO", "colour": "red",
+      "title": "Built for iPhone Duo",
+      "lines": [
+        "Open it out like a book and every tab spreads across both pages: the feed, Fixtures, Tables or My Club on one, the match or table beside it on the other.",
+        "Stand it up and the feed runs above the fold, with the live scores or your match below."
       ]
     },
     {
