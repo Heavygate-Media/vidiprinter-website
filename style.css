@@ -76,7 +76,8 @@ h1 {
   color: var(--yellow);
   font-weight: 800;
 }
-h1 .plus { color: var(--cyan); }
+/* The wordmark's +, in the header bar and the home page title, as in the app. */
+.plus { color: var(--cyan); }
 .tag {
   margin: 14px 0 0;
   font-size: clamp(16px, 1.6vw + 11px, 22px);

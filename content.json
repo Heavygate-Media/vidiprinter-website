@@ -113,7 +113,8 @@
   ],
 
   "header": {
-    "name": "VIDIPRINTER+",
+    "name": "VIDIPRINTER",
+    "nameEnd": "+",
     "getApp": "GET THE APP",
     "comingSoon": "COMING SOON"
   },
